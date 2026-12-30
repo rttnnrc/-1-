@@ -1,0 +1,27 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include "exercises.h"
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    const int SIZE{ 100 };
+    int user_size, num;
+    cin >> user_size;
+    int array[SIZE];
+    int array2{ 0 };
+    for (int i = 0; i < user_size; i++) {
+        cin >> array[i];
+    }
+    cin >> num;
+    for (int j = 0; j < user_size; j++) {
+        if (array[j] == num)
+            cout << j << endl;
+    }
+        
+    
+    return 0;
+
+}

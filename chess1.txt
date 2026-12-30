@@ -1,0 +1,47 @@
+#include <iostream>
+#include <locale> 
+#include <iomanip>
+#include <limits>
+#include<cmath>
+int main() {
+    std::setlocale(LC_ALL, ".UTF-8");
+    using namespace std;
+    int num1, num2;
+    char a, b, y, z;
+    bool color1, color2;
+    cout << "введите значение двух клеток " << endl;
+    cin >> a >> num1;
+    cout << endl;
+    cin >> b >> num2;
+    cout << endl;
+    y = tolower(a);
+    z = tolower(b);
+    if ((num1 % 2 == 0) && (y == 'a') || (y == 'c') || (y == 'e') || (y == 'g')) {
+        color1 = true;
+    }
+    else if ((num2 % 2 != 0) && ((y == 'b') || (y == 'd') || (y == 'f') || (y == 'h'))) {
+        color1 = true;
+    }
+    else {
+        color1 = false;
+    }
+    if ((num2 % 2 == 0) && ((z == 'a') || (z == 'c') || (z == 'e') || (z == 'g'))) {
+        color2 = true;
+    }
+    else if ((num2 % 2 != 0) && ((z == 'b') || (z == 'd') || (z == 'f') || (z == 'h'))) {
+        color2 = true;
+    }
+    else {
+        color2 = false;
+    }
+
+    if (color1 == color2) {
+        cout << "цвет одинаковый" << endl;
+    }
+    else {
+        cout << "цвета разные" << endl;
+    }
+
+
+    return 0;
+}

@@ -1,0 +1,25 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+
+
+int main()
+{
+    std::setlocale(LC_ALL, ".UTF-8");
+    int a, n = 0, sum=0, i, g{0};
+       
+    std::cout << "Введите числo" << std::endl;
+    std::cin  >> a;
+    using namespace std;
+   for (i=1; i<a; i++)
+    {
+       if (a % i == 0)
+           sum = sum + i;
+    
+       }
+   if (sum == a)
+       cout << "Замечательное";
+   else cout << "не";
+   return 0;
+    } 

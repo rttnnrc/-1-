@@ -1,0 +1,64 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+#include <cstring> 
+
+const int MAX_LEN = 1000;
+
+// Функция возвращает индекс первого вхождения sub во вторую строку text
+// Если подстрока не найдена, возвращает -1
+int findSubstring(const char sub[], const char text[]) {
+    int subLen = strlen(sub);
+    int textLen = strlen(text);
+
+    // Если искомая подстрока пустая, считаем её найденной на 0-й позиции
+    if (subLen == 0) {
+        return 0;
+    }
+
+    // Перебираем возможные позиции начала вхождения во второй строке
+    for (int i = 0; i <= textLen - subLen; i++) {
+        int j = 0;
+
+        // Проверяем совпадение символов подряд
+        while (j < subLen && text[i + j] == sub[j]) {
+            j++;
+        }
+
+        // Если дошли до конца первой строки — все символы совпали
+        if (j == subLen) {
+            return i;
+        }
+    }
+
+    return -1; // Вхождение не найдено
+}
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+
+    char str1[MAX_LEN]; // Первая строка (меньшая, которую ищем)
+    char str2[MAX_LEN]; // Вторая строка (основной текст)
+
+    cout << "Введите первую строку (подстроку): ";
+    cin.getline(str1, MAX_LEN);
+
+    cout << "Введите вторую строку: ";
+    cin.getline(str2, MAX_LEN);
+
+    int index = findSubstring(str1, str2);
+
+    if (index != -1) {
+        cout << "Первое вхождение найдено на позиции (индекс с 0): " << index << endl;
+    }
+    else {
+        cout << "Вхождение не найдено." << endl;
+    }
+
+    return 0;
+}

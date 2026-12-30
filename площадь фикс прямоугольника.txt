@@ -1,0 +1,31 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include "exercises.h"
+using namespace std;
+
+
+int RectArea(const int& width, const int& height) {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    return width * height;
+}
+
+double RectArea(const double& width, const double& height) {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    return width * height;
+}
+
+int main() {
+    int iWidth = 5, iHeight = 4;
+    double dWidth = 5.5, dHeight = 4.2;
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    std::cout << "Площадь (int): " << RectArea(iWidth, iHeight) << std::endl;
+    std::cout << "Площадь (double): " << RectArea(dWidth, dHeight) << std::endl;
+
+    return 0;
+}

@@ -1,0 +1,28 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+
+
+
+int main()
+{
+    std::setlocale(LC_ALL, ".UTF-8");
+    int a = 0, b = 1;
+        int c, n, sum;
+    std::cout << "Введите число" << std::endl;
+    std::cin >> n;
+    std::cout << a <<" "<< b << " ";
+    using namespace std;
+for (c=1; c<n-1; c++)
+    {
+    sum = a + b;
+    cout << sum << " ";
+    a = sum;
+    swap(a, b);
+
+}
+
+    return 0;
+
+
+}

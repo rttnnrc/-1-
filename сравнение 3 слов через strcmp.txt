@@ -1,0 +1,46 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+#include <cstring> 
+
+const int MAX_LEN = 1000;
+
+void sortAndPrintWords(char word1[], char word2[], char word3[]) {
+    using namespace std;
+    char* words[3] = { word1, word2, word3 };
+
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2 - i; j++) {
+            if (strcmp(words[j], words[j + 1]) > 0) {
+                swap(words[j], words[j + 1]); 
+            }
+        }
+    }
+
+    cout << "Слова в алфавитном порядке: "
+        << words[0] << ", " << words[1] << ", " << words[2] << endl;
+}
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+
+    char word1[MAX_LEN];
+    char word2[MAX_LEN];
+    char word3[MAX_LEN];
+
+    cout << "Введите первое слово: ";
+    cin >> word1;
+    cout << "Введите второе слово: ";
+    cin >> word2;
+    cout << "Введите третье слово: ";
+    cin >> word3;
+
+    sortAndPrintWords(word1, word2, word3);
+
+    return 0;
+}

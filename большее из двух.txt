@@ -1,0 +1,20 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include "exercises.h"
+
+
+void main()
+{
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    int a, b;
+    cin >> a >> b;
+    a = swap(a, b);
+    b = swap(a, b);
+    a = swap(a, b);
+    cout << a << b;
+    return 0;
+}

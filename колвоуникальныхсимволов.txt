@@ -1,0 +1,50 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+#include <cstring>
+
+const int MAX_LEN = 1000;
+
+int count(const char str[]) {
+    int uCount = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            continue;
+        }
+
+
+        bool alreadySeen = false;
+        for (int j = 0; j < i; j++) {
+            if (str[j] == str[i]) {
+                alreadySeen = true;
+                break;
+            }
+        }
+
+        if (!alreadySeen) {
+            uCount++;
+        }
+    }
+
+    return uCount;
+}
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+
+    char str[MAX_LEN];
+
+    cout << "Введите строку ";
+    cin.getline(str, MAX_LEN);
+
+    int result = count(str);
+    cout << "Количество уникальных символов " << result << endl;
+
+    return 0;
+}

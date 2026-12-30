@@ -1,0 +1,80 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+
+const int MAX_LEN = 1000;
+
+void sortAndPrintWords(char word1[], char word2[], char word3[]) {
+    using namespace std;
+    char* words[3] = { word1, word2, word3 };
+
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2 - i; j++) {
+            int k = 0;
+
+            while (words[j][k] != '\0' && words[j + 1][k] != '\0' && words[j][k] == words[j + 1][k]) {
+                k++;
+            }
+
+            bool needSwap = false;
+            if (words[j][k] != '\0' && words[j + 1][k] == '\0') {
+                needSwap = true;
+            }
+            else if ((unsigned char)words[j][k] > (unsigned char)words[j + 1][k]) {
+                needSwap = true;
+            }
+
+            if (needSwap) {
+                char temp[MAX_LEN];
+                int m = 0;
+
+                while (words[j][m] != '\0') {
+                    temp[m] = words[j][m];
+                    m++;
+                }
+                temp[m] = '\0';
+
+                m = 0;
+                while (words[j + 1][m] != '\0') {
+                    words[j][m] = words[j + 1][m];
+                    m++;
+                }
+                words[j][m] = '\0';
+
+                m = 0;
+                while (temp[m] != '\0') {
+                    words[j + 1][m] = temp[m];
+                    m++;
+                }
+                words[j + 1][m] = '\0';
+            }
+        }
+    }
+
+    cout << "Слова в алфавитном порядке: "
+        << words[0] << ", " << words[1] << ", " << words[2] << endl;
+}
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+
+    char word1[MAX_LEN];
+    char word2[MAX_LEN];
+    char word3[MAX_LEN];
+
+    cout << "Введите первое слово: ";
+    cin >> word1;
+    cout << "Введите второе слово: ";
+    cin >> word2;
+    cout << "Введите третье слово: ";
+    cin >> word3;
+
+    sortAndPrintWords(word1, word2, word3);
+
+    return 0;
+}

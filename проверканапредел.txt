@@ -1,0 +1,39 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include "exercises.h"
+using namespace std;
+
+
+double funct( double x) {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    return ((x * x) - 1) / (x - 1);
+   
+}
+
+bool search(double eps, double del, double x) {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    double diff= fabs(funct(x - eps) - funct(x + eps));
+    return (diff < del);
+}
+
+int main() {
+    using namespace std;
+    double x;
+    cin >> x;
+    double eps = 0.0001;
+    double del = 0.001;
+    setlocale(LC_ALL, ".UTF-8");
+    if (search(eps, del, x)) {
+        cout << "yes" << endl;
+    }
+    else {
+        cout << "no" << endl;
+    }
+
+    return 0;
+}

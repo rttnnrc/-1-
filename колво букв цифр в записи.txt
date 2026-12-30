@@ -1,0 +1,41 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+    const int SIZE{10};
+
+    char c_str[SIZE];
+    cin.getline(c_str, SIZE);
+    int res1 = 0, res2 = 0, res3=0;
+    for (int i{0};c_str[i] !=0; i++) {
+        if (c_str[i] != '\0')
+            cout << (c_str[i]);
+    }
+    cout << endl;
+    for (int j = 0;j < SIZE; j++) {
+        if (isalpha(c_str[j]) != 0) {
+            res1++;
+        }
+
+        if (isdigit(c_str[j]) != 0) {
+            res2++;
+        }
+        if (isspace(c_str[j]) != 0){
+            res3++;
+    }
+    }
+    cout << "букв" << res1 << endl;
+        cout << "цифр"<< res2 << endl;
+        cout << "пробелов" << res3 << endl;
+    
+           
+    return 0;
+}

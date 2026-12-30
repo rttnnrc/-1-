@@ -1,0 +1,25 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+
+
+int main()
+{
+    std::setlocale(LC_ALL, ".UTF-8");
+    int a, n = 0, prod, i, g{0};
+       
+    std::cout << "Введите числo" << std::endl;
+    std::cin  >> a;
+    using namespace std;
+    while (a > 0)
+    {
+        
+        n = a % 10;
+        a /= 10;
+        if (n > g)
+            g = n;
+       
+    } 
+    cout << g;
+}

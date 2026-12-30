@@ -1,0 +1,30 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+    const int SIZE{100};
+
+    char c_str[SIZE];
+    cin.getline(c_str, SIZE);
+    for (int i = 0; i < 100; i++) {
+        if (c_str[i] != '\0')
+            cout << c_str[i] << endl;
+        else break;
+    }
+    int words=0;
+    for (int j = 0; j < (strlen(c_str) - 1); j++) {
+        if (isalpha(c_str[j]) == 0)
+            words++;
+    }
+    cout << words+1;
+    return 0;
+       }
+    

@@ -1,0 +1,33 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+
+
+
+int main()
+{
+    std::setlocale(LC_ALL, ".UTF-8");
+        int a, n, prod, i, g;
+       
+    std::cout << "Введите числa" << std::endl;
+    std::cin >> n >> a;
+    using namespace std;
+    for (int j{ n }; j <= a; j++)
+    {
+
+
+        bool is_prime{ true };
+        for ( int c{ 2 }; c < j; c++)
+        {
+            if (j % c == 0)
+            {
+                is_prime = false;
+                break;
+            }
+        }
+            if (is_prime)
+                cout << j << " ";
+        }
+    
+    return 0;
+}

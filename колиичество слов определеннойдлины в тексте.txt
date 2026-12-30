@@ -1,0 +1,65 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+
+
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    srand(time(NULL));
+        const int MAX_LEN = 1000; 
+        char str[MAX_LEN];
+        int dlina;
+        int sum = 0;
+
+   
+
+
+        cout << "Введите искомую длину слова: ";
+        cin >> dlina;
+
+
+     
+        char ch;
+        while (cin.get(ch) && ch != '\n') {
+          
+        }
+
+        cout << "Введите текст" << endl;
+
+        while (cin.getline(str, MAX_LEN)) {
+            int len = 0;
+            bool found = false;
+
+            for (int i = 0; ; i++) {
+                if (str[i] == ' ' || str[i] == '\t' || str[i] == '\0') {
+                    if (len == dlina) {
+                        found = true;
+                    }
+                    len = 0;
+                }
+                else {
+                    len++;
+                }
+
+                if (str[i] == '\0') {
+                    break;
+                }
+            }
+
+            if (found) {
+                sum++;
+            }
+        }
+
+        cout << "Количество строк со словом длины " << dlina << ": " << dlina << endl;
+
+        return 0;
+}
+    
+    
+
+

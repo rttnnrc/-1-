@@ -1,0 +1,30 @@
+#include <iostream>
+#include <iomanip>
+#include <clocale>
+#include <algorithm>
+#include <limits>
+#include <cmath>
+#include "exercises.h"
+int main() {
+    using namespace std;
+    setlocale(LC_ALL, ".UTF-8");
+    const int SIZE{ 100 };
+    int user_size, num;
+    cin >> user_size;
+    int array[SIZE];
+    int array2{ 0 };
+
+
+    for (int i = 0; i < user_size; i++)
+    {
+        cin >> array[i];
+    }
+    int sum = 0;
+    cin >> num;
+    for (int j = 0; j < user_size; j++) {
+
+        sum += array[j] * pow(num,j);
+    }
+    cout << sum << endl;
+    return 0;
+}
